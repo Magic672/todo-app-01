@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>To-Do — App 01</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>To-Do — App 01</h1>
+  </header>
+
+  <main>
+    <p>Bonjour ! Cette page va devenir notre application To-Do.</p>
+
+    <section id="todo-app" aria-labelledby="todo-title">
+      <h2 id="todo-title">Mes tâches</h2>
+
+      <!-- Formulaire d’ajout d’une tâche -->
+      <form id="todo-form" action="#" method="post" aria-describedby="task-help" novalidate>
+        <label for="task-input">Nouvelle tâche</label>
+
+        <input
+          type="text"
+          id="task-input"
+          name="task"
+          placeholder="Ex : Écrire la description du livre"
+          required
+          minlength="2"
+          autocomplete="off"
+        />
+
+        <button type="submit" id="add-btn">Ajouter</button>
+
+        <p id="task-help">Astuce : sois précis. Ex : “Filmer 1 short YouTube sur le livre X”.</p>
+      </form>
+
+      <!-- Message d’erreur (affiché si doublon, vide sinon) -->
+      <p id="error" class="form-error" role="alert" aria-live="polite"></p>
+
+      <!-- Conteneur de la liste -->
+      <div id="tasks-container" aria-live="polite" aria-relevant="additions removals text">
+        <p id="empty-state">Aucune tâche pour le moment.</p>
+        <ul id="task-list">
+          <!-- (exemple optionnel, commenté)
+          <li>
+            <input type="checkbox" disabled />
+            <span class="task-text">Exemple : Acheter du lait</span>
+            <button type="button" disabled>Supprimer</button>
+          </li>
+          -->
+        </ul>
+      </div>
+
+      <!-- Filtres -->
+      <div id="filters" role="group" aria-label="Filtres">
+        <button type="button" data-filter="all" aria-pressed="true" aria-controls="task-list">Toutes</button>
+        <button type="button" data-filter="active" aria-pressed="false" aria-controls="task-list">Actives</button>
+        <button type="button" data-filter="done" aria-pressed="false" aria-controls="task-list">Terminées</button>
+        <button type="button" id="clear-done" disabled>Nettoyer terminées</button>
+      </div>
+
+      <!-- Compteur -->
+      <div id="meta">
+        <span id="counter" aria-live="polite">0 active</span>
+        <span id="total">/ 0 au total</span>
+        <button id="export" type="button" title="Exporter vos tâches en JSON">Exporter</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

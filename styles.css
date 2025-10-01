@@ -1,0 +1,156 @@
+/* Étape A.1 — Bases & layout */
+:root{
+  --font-sans: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
+  --text: #1f2937;   /* slate-800 */
+  --bg:   #f8fafc;   /* slate-50 */
+  --muted:#6b7280;   /* gray-500 */
+  --accent:#2563eb;  /* blue-600 */
+  --border:#e5e7eb;  /* gray-200 */
+  --danger:#dc2626;  /* rouge accessible */
+  --radius: 12px;
+  --space: 16px;
+}
+*,*::before,*::after{ box-sizing: border-box; }
+html,body{ height:100%; }
+body{ margin:0; font-family:var(--font-sans); color:var(--text); background:var(--bg); }
+
+header, main{ padding: 16px; }
+h1,h2{ margin: 0 0 12px; }
+p{ margin: 0 0 12px; }
+
+#todo-app{
+  max-width: 720px; margin: 24px auto; padding: 24px;
+  background:#fff; border:1px solid var(--border); border-radius: var(--radius);
+}
+
+#empty-state{ color: var(--muted); font-style: italic; }
+button{ cursor:pointer; }
+button[disabled]{ opacity:.5; cursor:not-allowed; }
+
+#todo-form{ margin-top: 12px; }
+#tasks-container{ margin-top: 16px; }
+#filters{ margin-top: 16px; }
+#meta{ margin-top: 8px; }
+
+/* Étape A.2 — Formulaire d’ajout */
+#todo-form{
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label  label"
+    "input  button"
+    "help   help";
+  gap: 8px 12px;
+  align-items: center;
+}
+#todo-form label{ grid-area: label; font-weight: 600; }
+#task-input{
+  grid-area: input; width: 100%; padding: 12px 14px;
+  border: 1px solid var(--border); border-radius: var(--radius); font-size: 16px; outline: none;
+}
+#task-input:focus{ border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.18); }
+#add-btn{
+  grid-area: button; padding: 12px 16px; border: none; border-radius: var(--radius);
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 16px;
+  transition: filter .15s ease, transform .06s ease;
+}
+#add-btn:hover{ filter: brightness(1.05); }
+#add-btn:active{ transform: translateY(1px); }
+#add-btn:focus-visible{ outline: 3px solid rgba(37,99,235,.35); outline-offset: 2px; }
+#task-help{ grid-area: help; color: var(--muted); font-size: 14px; margin: 0; }
+
+/* Étape A.3 — Liste des tâches (structure propre : checkbox | texte | bouton) */
+#task-list{
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 8px;
+}
+#task-list li{
+  display: grid;
+  grid-template-columns: auto 1fr auto; /* ✅ checkbox | texte | bouton */
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+#task-list input[type="checkbox"]{
+  width: 18px; height: 18px; accent-color: var(--accent);
+}
+#task-list .task-text{
+  line-height: 1.35; overflow-wrap: anywhere;
+}
+#task-list li.done .task-text{
+  color: var(--muted); text-decoration: line-through;
+}
+#task-list li button{
+  border: 1px solid var(--border); background: transparent;
+  padding: 8px 10px; border-radius: calc(var(--radius) - 4px);
+  transition: background .15s ease, transform .06s ease;
+}
+#task-list li button:hover{ background: #f9fafb; }
+#task-list li button:active{ transform: translateY(1px); }
+#task-list li button:focus-visible{ outline: 3px solid rgba(37,99,235,.35); outline-offset: 2px; }
+
+#empty-state{
+  color: var(--muted); font-style: italic; padding: 12px 14px;
+  background: #f9fafb; border: 1px dashed var(--border); border-radius: var(--radius);
+}
+
+@media (max-width: 480px){
+  #task-list li{ grid-template-columns: 1fr; }
+  #task-list li button{ justify-self: start; }
+}
+
+/* Étape A.4 — Filtres & compteur */
+#filters{
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px;
+}
+#filters button{
+  border: 1px solid var(--border); background: #fff; padding: 8px 12px;
+  border-radius: calc(var(--radius) - 4px); font-weight: 600;
+  transition: background .15s ease, transform .06s ease;
+}
+#filters button:hover{ background: #f9fafb; }
+#filters button:active{ transform: translateY(1px); }
+#filters button:focus-visible{ outline: 3px solid rgba(37,99,235,.35); outline-offset: 2px; }
+#filters button[aria-pressed="true"]{ background: rgba(37,99,235,.10); border-color: rgba(37,99,235,.45); }
+#clear-done{ margin-left: auto; }
+
+#meta{
+  display: flex; gap: 8px; align-items: baseline; color: var(--muted); margin-top: 8px;
+}
+#counter{ font-weight: 700; color: var(--text); }
+#total{ color: var(--muted); }
+
+/* B.5 — Message d'erreur du formulaire */
+.form-error{
+  margin-top: 6px; color: var(--danger); font-size: 14px; display: none;
+}
+
+/* B.6 — Champ d'édition inline dans la liste */
+#task-list .edit-input{
+  width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 4px); font: inherit; background: #fff;
+}
+#task-list .edit-input:focus{
+  outline: 3px solid rgba(37,99,235,.25); outline-offset: 2px;
+}
+
+/* Bouton Exporter (optionnel) */
+#export{
+  border: 1px solid var(--border);
+  background: #fff;
+  padding: 8px 12px;
+  border-radius: calc(var(--radius) - 4px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, transform .06s ease;
+  margin-left: auto; /* pousse à droite si tu le veux au bord droit */
+}
+#export:hover{ background: #f9fafb; }
+#export:active{ transform: translateY(1px); }
+#export:focus-visible{
+  outline: 3px solid rgba(37,99,235,.35);
+  outline-offset: 2px;
+}
